@@ -1,5 +1,4 @@
 <?php
-// Для входа используем свою папку сессий вне открытой части сайта.
 if (!is_dir(__DIR__ . '/sessions')) {
     mkdir(__DIR__ . '/sessions', 0700);
 }
@@ -7,7 +6,6 @@ session_save_path(__DIR__ . '/sessions');
 session_name('rk2shop');
 session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 
-// При первом запуске создаём базу и заполняем каталог.
 $db = new PDO('sqlite:' . __DIR__ . '/shop.sqlite');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
@@ -33,7 +31,6 @@ $userId = $_SESSION['id'] ?? 0;
 $message = $_SESSION['message'] ?? '';
 unset($_SESSION['message']);
 
-// Проверяем, что форма отправлена из текущей сессии.
 if (!isset($_SESSION['token'])) {
     $_SESSION['token'] = bin2hex(random_bytes(24));
 }
