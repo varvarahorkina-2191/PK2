@@ -4,7 +4,6 @@ if (!$userId) {
     go('account.php');
 }
 
-// Изменяем только список текущего пользователя.
 if (isset($_POST['add'])) {
     $query = $db->prepare('INSERT OR IGNORE INTO shopping (user_id, product_id)
                            SELECT ?, id FROM products WHERE id = ?');
